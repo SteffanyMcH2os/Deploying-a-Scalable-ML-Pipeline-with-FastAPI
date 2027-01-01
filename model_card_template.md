@@ -24,7 +24,12 @@ The test set contained 6,513 records. It was processed using the encoder and lab
 
 The model was evaluated using precision, recall, and F1 for the '>50K' class. On the overall test set, precision was 0.8030, recall was 0.6225, and F1 was 0.7013. These results indicate that 80.30% of records predicted as '>50K' actually belonged to that category. The model identified 62.25% of all actual '>50K' records. 
 Performance varied across slices. For the female category, precision was 0.7973, recall was 0.5064, and F1 was 0.6194 over 2,126 records. For males, precision was 0.8037, recall was 0.6428, and F1 was 0.7143 over 4,387 records. The HS-grad education category had an F1 of 0.4161 compared with 0.7721 for Bachelors. Full categorical slice results are recorded in slice_output.txt.
-The supplied metric function uses zero_division=1. Undefined metrics are therefore reported as 1.000, which should not be interpreted as evidence of perfect performance. 
+
+Undefined precision, recall, and F1 scores are represented internally
+as NaN and displayed as N/A in slice_output.txt. N/A means that the
+metric cannot be calculated for that group; it does not indicate
+perfect performance. Scores based on very few records should still
+be interpreted cautiously.
 
 ## Ethical Considerations
 

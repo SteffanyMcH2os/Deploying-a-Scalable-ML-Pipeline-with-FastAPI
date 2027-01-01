@@ -84,3 +84,26 @@ def test_compute_model_metrics():
     assert np.isclose(fbeta, 0.8, atol=1e-4), (
         'Expected fbeta to be approximately 0.8'
     )
+
+def test_metrics_when_all_records_are_negative():
+    """Scores for the positive class are undefined in this case."""
+    y = np.array([0, 0, 0])
+    preds = np.array([0, 0, 0])
+
+    precision, recall, f1 = compute_model_metrics(y, preds)
+
+    assert np.isnan(precision)
+    assert np.isnan(recall)
+    assert np.isnan(f1)
+
+
+def test_metrics_when_model_misses_all_positives():
+    """Undefined precision must not hide missed positive records."""
+    y = np.array([0, 1, 1])
+    preds = np.array([0, 0, 0])
+
+    precision, recall, f1 = compute_model_metrics(y, preds)
+
+    assert np.isnan(precision)
+    assert recall == 0.0
+    assert f1 == 0.0

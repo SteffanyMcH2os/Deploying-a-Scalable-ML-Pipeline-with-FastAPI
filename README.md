@@ -11,6 +11,7 @@ https://github.com/SteffanyMcH2os/Deploying-a-Scalable-ML-Pipeline-with-FastAPI
 ## Model and Data
 
 The project uses the Census Income dataset supplied in the starter repository.
+Download the starter census.csv file and save it in the project’s data folder as data/census.csv. Then run python train_model.py. The dataset version is recorded in data/census.csv.dvc.
 
 The model is a scikit-learn `GradientBoostingClassifier` with default parameters and `random_state=42`. The data is split into 80% training and 20% testing.
 
@@ -24,11 +25,18 @@ The test-set results are:
 | Recall | 0.6225 |
 | F1 | 0.7013 |
 
+Of the records predicted to earn more than $50K, 80.30% actually belonged to that category. The model identified 62.25% of all higher-income records, meaning it missed approximately 38%. Performance also varied across demographic groups.
+
 These metrics evaluate the `>50K` class. Results for individual categorical groups are saved in `slice_output.txt`. Additional details and limitations are described in `model_card_template.md`.
 
 ## Environment Setup
 
 Python 3.10 is used for development and GitHub Actions. WSL is recommended when working on Windows.
+
+The Conda environment installs project packages from requirements.txt,
+which is also used by GitHub Actions. The setup was checked in a fresh
+environment: all five unit tests passed, and the API successfully
+handled welcome and prediction requests.
 
 Clone the repository and enter its directory:
 
@@ -66,7 +74,8 @@ Saved files include:
 - `model/encoder.pkl`
 - `slice_output.txt`
 
-The supplied script appends slice results to `slice_output.txt`. Repeated runs add another set of results.
+Each training run replaces slice_output.txt with a fresh set of
+categorical slice results.
 
 ## Data Version Control
 
@@ -144,7 +153,11 @@ The `screenshots` folder contains:
 
 This is an educational project. Performance varies across demographic groups, and some groups have very few test records. The model should not be used to make consequential decisions about individuals.
 
-The supplied metric function uses `zero_division=1`, so undefined metrics may appear as 1.0. These values should not be interpreted as proof of perfect performance.
+Undefined precision, recall, and F1 scores are represented internally
+as NaN and displayed as N/A in slice_output.txt. N/A means that the
+metric cannot be calculated for that group; it does not indicate
+perfect performance. Scores based on very few records should still
+be interpreted cautiously.
 
 ## Acknowledgements
 

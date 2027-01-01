@@ -2,6 +2,7 @@ import pickle
 from sklearn.metrics import fbeta_score, precision_score, recall_score
 from ml.data import process_data
 from sklearn.ensemble import GradientBoostingClassifier
+import numpy as np
 
 
 def train_model(X_train, y_train):
@@ -42,9 +43,9 @@ def compute_model_metrics(y, preds):
     recall : float
     fbeta : float
     """
-    fbeta = fbeta_score(y, preds, beta=1, zero_division=1)
-    precision = precision_score(y, preds, zero_division=1)
-    recall = recall_score(y, preds, zero_division=1)
+    fbeta = fbeta_score(y, preds, beta=1, zero_division=np.nan)
+    precision = precision_score(y, preds, zero_division=np.nan)
+    recall = recall_score(y, preds, zero_division=np.nan)
     return precision, recall, fbeta
 
 
