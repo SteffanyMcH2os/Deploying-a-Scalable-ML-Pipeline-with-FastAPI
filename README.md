@@ -11,7 +11,9 @@ https://github.com/SteffanyMcH2os/Deploying-a-Scalable-ML-Pipeline-with-FastAPI
 ## Model and Data
 
 The project uses the Census Income dataset supplied in the starter repository.
-Download the starter census.csv file and save it in the project’s data folder as data/census.csv. Then run python train_model.py. The dataset version is recorded in data/census.csv.dvc.
+Download the [starter census.csv file](https://raw.githubusercontent.com/udacity/Deploying-a-Scalable-ML-Pipeline-with-FastAPI/b640cf0dea2252000fe7ec9881904ec95c92ca76/data/census.csv)
+and save it as `data/census.csv`. Then run `python train_model.py`.
+The dataset version is recorded in `data/census.csv.dvc`.
 
 The model is a scikit-learn `GradientBoostingClassifier` with default parameters and `random_state=42`. The data is split into 80% training and 20% testing.
 
